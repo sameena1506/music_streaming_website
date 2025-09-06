@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MusicStream</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+   
+    .player-container {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #181818;
+      color: white;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+      border-top: 1px solid #333;
+      gap: 15px;
+      z-index: 100;
+    }
+
+    #player-img {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .player-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .player-controls button {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 20px;
+      margin: 0 10px;
+      cursor: pointer;
+    }
+
+    .player-controls button:hover {
+      color: #1db954;
+    }
+
+    .player-audio {
+      flex-grow: 1;
+    }
+
+    .player-audio audio {
+      width: 100%;
+    }
+
+    .player-left {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    .menu-btn {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 20px;
+      cursor: pointer;
+      position: absolute;
+      top: 10px;
+      right: 10px;
+    }
+
+    .dropdown {
+      position: absolute;
+      top: 35px;
+      right: 10px;
+      background: #282828;
+      border: 1px solid #444;
+      border-radius: 5px;
+      display: none;
+      flex-direction: column;
+      min-width: 180px;
+      z-index: 10;
+    }
+
+    .dropdown button {
+      background: none;
+      border: none;
+      padding: 10px;
+      color: white;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .dropdown button:hover {
+      background: #1db954;
+    }
+
+    .playlist-submenu {
+      display: none;
+      flex-direction: column;
+      background: #333;
+      border-radius: 5px;
+      margin-left: 10px;
+      margin-top: 5px;
+    }
+
+    .playlist-submenu button {
+      padding: 8px;
+      font-size: 14px;
+    }
+
+  
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">🎵 MusicStream</div>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="search.html">Search</a>
+      <a href="playlist.html">Playlists</a>
+      <a href="upload.html">Admin</a>
+      <a href="login.html">Login</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>Welcome to MusicStream</h1>
+    <p>Stream your favorite songs and create playlists with ease.</p>
+    <a href="search.html" class="btn">Start Listening</a>
+  </section>
+
+  <!-- Trending Songs -->
+  <section class="trending-section">
+    <div class="section-header">
+      <h2>Trending Songs</h2>
+      <a href="#" class="show-all">Show all</a>
+    </div>
+    <div class="trending-cards">
+      <!-- SONG 1 -->
+      <div class="song-card" data-src="yemito.mp3" data-title="yemito" data-artist="hema chandra" data-img="yemito.jpeg">
+        <div class="song-thumb"><img src="yemito.jpeg" alt=""></div>
+        <div class="song-info"><p class="song-title">yemito</p><p class="song-artist">hema chandra</p></div>
+        <button class="menu-btn">⋮</button>
+        <div class="dropdown"><button class="add-to-playlist">Add to Playlist</button><div class="playlist-submenu"></div></div>
+      </div>
+
+      <!-- SONG 2 -->
+      <div class="song-card" data-src="Hridayam Lopala.mp3" data-title="Hrudayam Lopala" data-artist="Anirudh" data-img="hrudayam_lopala.jpg">
+        <div class="song-thumb"><img src="hrudayam_lopala.jpg" alt=""></div>
+        <div class="song-info"><p class="song-title">Hrudayam Lopala</p><p class="song-artist">Anirudh</p></div>
+        <button class="menu-btn">⋮</button>
+        <div class="dropdown"><button class="add-to-playlist">Add to Playlist</button><div class="playlist-submenu"></div></div>
+      </div>
+
+      <!-- SONG 3 -->
+     <div class="song-card" data-src="Prema Velluva.mp3" data-title="Prema Velluva" data-artist="Sid Sriram" data-img="prema_velluva.jpg">
+        <div class="song-thumb"><img src="prema_velluva.jpg" alt=""></div>
+        <div class="song-info"><p class="song-title">Prema Velluva</p><p class="song-artist">Sid Sriram</p></div>
+        <button class="menu-btn">⋮</button>
+        <div class="dropdown"><button class="add-to-playlist">Add to Playlist</button><div class="playlist-submenu"></div></div>
+      </div>
+
+      <!-- SONG 4 -->
+      <div class="song-card" data-src="Tera Chehra.mp3" data-title="Tera Chehra" data-artist="Arijit Singh" data-img="tera_chehra.jpg">
+        <div class="song-thumb"><img src="tera_chehra.jpg" alt=""></div>
+        <div class="song-info"><p class="song-title">Tera Chehra</p><p class="song-artist">Arijit Singh</p></div>
+        <button class="menu-btn">⋮</button>
+        <div class="dropdown"><button class="add-to-playlist">Add to Playlist</button><div class="playlist-submenu"></div></div>
+      </div>
+
+      <!-- SONG 5 -->
+      <div class="song-card" data-src="Thanu.mp3" data-title="Thanu" data-artist="Anirudh" data-img="thanu.jpeg">
+        <div class="song-thumb"><img src="thanu.jpeg" alt=""></div>
+        <div class="song-info"><p class="song-title">Thanu</p><p class="song-artist">Anirudh</p></div>
+        <button class="menu-btn">⋮</button>
+        <div class="dropdown"><button class="add-to-playlist">Add to Playlist</button><div class="playlist-submenu"></div></div>
+      </div>
+
+      <!-- SONG 6 -->
+      <div class="song-card" data-src="Mahanati.mp3" data-title="Mahanati" data-artist="Anurag Kulkarni" data-img="mahanati.jpg">
+        <div class="song-thumb"><img src="mahanati.jpg" alt=""></div>
+        <div class="song-info"><p class="song-title">Mahanati</p><p class="song-artist">Anurag Kulkarni</p></div>
+        <button class="menu-btn">⋮</button>
+        <div class="dropdown"><button class="add-to-playlist">Add to Playlist</button><div class="playlist-submenu"></div></div>
+      </div>
+
+      <!-- SONG 7 -->
+      <div class="song-card" data-src="Arey Rey.mp3" data-title="Arerey" data-artist="Karthik" data-img="arerey.jpg">
+        <div class="song-thumb"><img src="arerey.jpg" alt=""></div>
+        <div class="song-info"><p class="song-title">Arerey</p><p class="song-artist">Karthik</p></div>
+        <button class="menu-btn">⋮</button>
+        <div class="dropdown"><button class="add-to-playlist">Add to Playlist</button><div class="playlist-submenu"></div></div>
+      </div>
+
+      <!-- SONG 8 -->
+      <div class="song-card" data-src="Vintunnavaa.mp3" data-title="Vintunnava" data-artist="Shreya Ghoshal" data-img="vintunnava.jpg">
+        <div class="song-thumb"><img src="vintunnava.jpg" alt=""></div>
+        <div class="song-info"><p class="song-title">Vintunnava</p><p class="song-artist">Shreya Ghoshal</p></div>
+        <button class="menu-btn">⋮</button>
+        <div class="dropdown"><button class="add-to-playlist">Add to Playlist</button><div class="playlist-submenu"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Artists -->
+  <section class="artists-section">
+    <div class="section-header">
+      <h2>Popular Artists</h2>
+      <a href="#" class="show-all">Show all</a>
+    </div>
+    <div class="artists-cards">
+      <div class="artist-card"><div class="artist-thumb"><img src="arijith.jpg" alt="Arijit Singh"></div><p class="artist-name">Arijit Singh</p></div>
+      <div class="artist-card"><div class="artist-thumb"><img src="anirudh.jpg" alt="Anirudh"></div><p class="artist-name">Anirudh Ravichander</p></div>
+      <div class="artist-card"><div class="artist-thumb"><img src="geetha.jpg" alt="Geetha"></div><p class="artist-name">Geetha Madhuri</p></div>
+      <div class="artist-card"><div class="artist-thumb"><img src="karthik.jpg" alt="Karthik"></div><p class="artist-name">Karthik</p></div>
+      <div class="artist-card"><div class="artist-thumb"><img src="shreya.jpg" alt="Shreya"></div><p class="artist-name">Shreya Ghoshal</p></div>
+      <div class="artist-card"><div class="artist-thumb"><img src="neha.jpg" alt="Neha"></div><p class="artist-name">Neha Kakkar</p></div>
+      <div class="artist-card"><div class="artist-thumb"><img src="arman.jpg" alt="Arman"></div><p class="artist-name">Arman Malik</p></div>
+      <div class="artist-card"><div class="artist-thumb"><img src="anurag.jpg" alt="Anurag"></div><p class="artist-name">Anurag Kulkarni</p></div>
+      <div class="artist-card"><div class="artist-thumb"><img src="dsp.jpg" alt="DSP"></div><p class="artist-name">Devi Sri Prasad</p></div>
+      <div class="artist-card"><div class="artist-thumb"><img src="spb.jpg" alt="SPB"></div><p class="artist-name">SP Balu</p></div>
+      <div class="artist-card"><div class="artist-thumb"><img src="ramya.jpg" alt="Ramya"></div><p class="artist-name">Ramya Behra</p></div>
+      <div class="artist-card"><div class="artist-thumb"><img src="hema.jpeg" alt="Hema"></div><p class="artist-name">Hema Chandra</p></div>
+    </div>
+  </section>
+
+  <!-- Player -->
+  <div class="player-container" id="player">
+    <div class="player-left">
+      <img id="player-img" src="" alt="song">
+      <div class="player-info">
+        <p id="player-title" style="margin:0;font-weight:bold;"></p>
+        <p id="player-artist" style="margin:0;font-size:0.9rem;color:#aaa;"></p>
+      </div>
+    </div>
+    <div class="player-controls">
+      <button id="play-pause">⏯</button>
+    </div>
+    <div class="player-audio">
+      <audio id="audio" controls></audio>
+    </div>
+  </div>
+
+  <script>
+  const songCards = document.querySelectorAll(".song-card");
+  const player = document.getElementById("player");
+  const playerImg = document.getElementById("player-img");
+  const playerTitle = document.getElementById("player-title");
+  const playerArtist = document.getElementById("player-artist");
+  const audio = document.getElementById("audio");
+  const playPauseBtn = document.getElementById("play-pause");
+
+  // Add song to playlist
+  function addSongToPlaylist(song, playlistName) {
+    let playlists = JSON.parse(localStorage.getItem("playlists")) || {};
+    if (!playlists[playlistName]) playlists[playlistName] = [];
+    playlists[playlistName].push(song);
+    localStorage.setItem("playlists", JSON.stringify(playlists));
+    alert(`"${song.title}" added to "${playlistName}"`);
+  }
+
+  // Delete uploaded song from localStorage
+  function deleteSong(title) {
+    let songs = JSON.parse(localStorage.getItem("songs")) || [];
+    songs = songs.filter((s) => s.title !== title);
+    localStorage.setItem("songs", JSON.stringify(songs));
+    alert(`"${title}" deleted`);
+    location.reload(); // refresh the list
+  }
+
+  // Attach event listeners to a card
+  function attachCardEvents(card, isUploaded = false) {
+    const menuBtn = card.querySelector(".menu-btn");
+    const addBtn = card.querySelector(".add-to-playlist");
+    const playlistSubmenu = card.querySelector(".playlist-submenu");
+    const deleteBtn = card.querySelector(".delete-song");
+
+    card.addEventListener("click", (e) => {
+      if (
+        e.target === menuBtn ||
+        e.target === addBtn ||
+        e.target === deleteBtn
+      )
+        return;
+      playerImg.src = card.dataset.img;
+      playerTitle.textContent = card.dataset.title;
+      playerArtist.textContent = card.dataset.artist;
+      audio.src = card.dataset.src;
+      player.style.display = "flex";
+      audio.play();
+      playPauseBtn.textContent = "⏸";
+    });
+
+    if (menuBtn) {
+      menuBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const dropdown = menuBtn.nextElementSibling;
+        dropdown.style.display =
+          dropdown.style.display === "flex" ? "none" : "flex";
+      });
+    }
+
+    if (addBtn) {
+      addBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        playlistSubmenu.innerHTML = "";
+        let playlists = JSON.parse(localStorage.getItem("playlists")) || {};
+        if (Object.keys(playlists).length === 0) {
+          alert("No playlists available. Please create one in Playlists page.");
+          return;
+        }
+        playlistSubmenu.style.display = "flex";
+        Object.keys(playlists).forEach((name) => {
+          const btn = document.createElement("button");
+          btn.textContent = name;
+          btn.addEventListener("click", () => {
+            const song = {
+              title: card.dataset.title,
+              artist: card.dataset.artist,
+              img: card.dataset.img,
+              src: card.dataset.src,
+            };
+            addSongToPlaylist(song, name);
+          });
+          playlistSubmenu.appendChild(btn);
+        });
+      });
+    }
+
+    if (isUploaded && deleteBtn) {
+      deleteBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (confirm(`Delete "${card.dataset.title}"?`)) {
+          deleteSong(card.dataset.title);
+        }
+      });
+    }
+  }
+
+  // Load uploaded songs from localStorage
+  function loadUploadedSongs() {
+    const songs = JSON.parse(localStorage.getItem("songs")) || [];
+    const container = document.querySelector(".trending-cards");
+
+    songs.forEach((song) => {
+      const card = document.createElement("div");
+      card.classList.add("song-card");
+      card.dataset.src = song.src;
+      card.dataset.title = song.title;
+      card.dataset.artist = song.artist;
+      card.dataset.img = song.img;
+
+      card.innerHTML = `
+        <div class="song-thumb">
+          <img src="${song.img}" alt="${song.title}">
+        </div>
+        <div class="song-info">
+          <p class="song-title">${song.title}</p>
+          <p class="song-artist">${song.artist}</p>
+        </div>
+        <button class="menu-btn">⋮</button>
+        <div class="dropdown">
+          <button class="add-to-playlist">Add to Playlist</button>
+          <button class="delete-song">Delete</button>
+          <div class="playlist-submenu"></div>
+        </div>
+      `;
+      container.appendChild(card);
+      attachCardEvents(card, true); // mark as uploaded
+    });
+  }
+
+  // Attach events to static song cards
+  songCards.forEach((card) => attachCardEvents(card));
+
+  // Play / Pause button
+  playPauseBtn.addEventListener("click", () => {
+    if (audio.paused) {
+      audio.play();
+      playPauseBtn.textContent = "⏸";
+    } else {
+      audio.pause();
+      playPauseBtn.textContent = "▶️";
+    }
+  });
+
+  // Close dropdowns when clicking outside
+  document.addEventListener("click", () => {
+    document
+      .querySelectorAll(".dropdown")
+      .forEach((d) => (d.style.display = "none"));
+    document
+      .querySelectorAll(".playlist-submenu")
+      .forEach((s) => (s.style.display = "none"));
+  });
+
+  // Load uploaded songs on page load
+  window.onload = loadUploadedSongs;
+</script>
+
+</body>
+</html>

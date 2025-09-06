@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Upload - MusicStream</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">🎵 MusicStream</div>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="search.html">Search</a>
+      <a href="playlist.html">Playlists</a>
+      <a href="upload.html">Admin</a>
+      <a href="login.html">Login</a>
+    </nav>
+  </header>
+
+  <div class="upload-container">
+    <h2>Upload New Song</h2>
+    <form onsubmit="handleUpload(event)">
+      <input type="text" id="songTitle" placeholder="Song Title" required>
+      <input type="text" id="artistName" placeholder="Artist Name" required>
+      <input type="file" id="songImage" accept="image/*" required>
+      <button type="submit">Upload</button>
+    </form>
+  </div>
+  <script>
+    function handleUpload(event) {
+      event.preventDefault();
+
+      const title = document.getElementById("songTitle").value;
+      const artist = document.getElementById("artistName").value;
+      const fileInput = document.getElementById("songImage");
+      const file = fileInput.files[0];
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const imageUrl = e.target.result;
+
+          // Get old songs or empty array
+          let songs = JSON.parse(localStorage.getItem("songs")) || [];
+
+          // Add new song
+          songs.push({ title, artist, img: imageUrl });
+
+          // Save back to localStorage
+          localStorage.setItem("songs", JSON.stringify(songs));
+
+          alert("Song uploaded successfully!");
+          window.location.href = "home.html"; // Redirect to home
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+  </script>
+</body>
+</html>
